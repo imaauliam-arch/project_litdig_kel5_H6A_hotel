@@ -1,0 +1,368 @@
+/* =========================================================
+   PENGATURAN UTAMA WEBSITE HOTEL
+   Ubah nilai di bagian ini terlebih dahulu.
+   Warna, ukuran, dan jarak komponen dibuat terpusat agar
+   tidak perlu mencari-cari pengaturan di seluruh file.
+========================================================= */
+:root {
+  /* WARNA WEBSITE */
+  --white: #fff;
+  --cream: #f6f0e1;
+  --olive: #5f6b2f;
+  --olive-dark: #454e21;
+  --gold: #b8923a;
+  --ink: #2e3120;
+  --brand-name-color: rgb(3, 3, 3); 
+  --input-border: #cfc7ad;
+  --card-border: #e4dbbd;
+  --muted: #777;
+  --note-color: #6b6b55;
+  --success: #3d6b1f;
+  --danger: #a33a2a;
+  --disabled: #aaa;
+  --white-overlay: rgba(255, 255, 255, .96);
+
+  /* UKURAN & JARAK */
+  --page-width: 1100px;       /* lebar maksimum konten */
+  --page-padding: 20px;       /* jarak tepi halaman */
+  --section-space: 56px;      /* jarak atas-bawah section */
+  --navbar-height: 68px;
+  --logo-size: 70px;
+  --logo-gap: 20px;
+  --brand-font-size: 1.35rem;
+  --nav-gap: 22px;
+  --button-padding-y: 12px;
+  --button-padding-x: 26px;
+  --button-radius: 6px;
+  --card-radius: 10px;
+  --body-font-size: 1rem;
+  --body-line-height: 1.65;
+
+  /* UKURAN TEKS */
+  --heading-h1: clamp(2rem, 5vw, 3.2rem);
+  --heading-h2: clamp(1.6rem, 3.5vw, 2.3rem);
+  --body-text-size: 1rem;
+  --hero-text-size: 1.2rem;
+
+  /* UKURAN KOMPONEN */
+  --hero-height: 70vh;
+  --image-min-height: 240px;
+  --about-image-width: 600px;
+  --about-image-height: 400px;
+  --avatar-size: 130px;
+}
+
+/* =========================================================
+   DASAR WEBSITE
+========================================================= */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + 8px);
+}
+
+body {
+  margin: 0;
+  font: 400 var(--body-font-size)/var(--body-line-height) Jost, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--olive-dark);
+  line-height: 1.15;
+  margin: 0 0 .6rem;
+}
+h1 { font-size: var(--heading-h1); }
+h2 { font-size: var(--heading-h2); }
+a { color: var(--olive); }
+
+/* =========================================================
+   LEBAR KONTEN & SECTION
+========================================================= */
+.wrap {
+  max-width: var(--page-width);
+  margin: auto;
+  padding: 0 var(--page-padding);
+}
+.sec { padding: var(--section-space) var(--page-padding); }
+.cream { background: var(--cream); }
+.center { text-align: center; }
+.narrow { max-width: 520px; margin: auto; }
+
+/* =========================================================
+   NAVBAR, LOGO, DAN MENU
+========================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--white-overlay);
+  border-bottom: 2px solid var(--gold);
+  backdrop-filter: blur(6px);
+}
+.nav-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--navbar-height);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--logo-gap);
+  text-decoration: none;
+  color: var(--olive-dark);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--brand-font-size);
+  font-weight: 100;
+  white-space: nowrap;
+}
+.brand-logo {
+  display: block;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-name {
+  display: inline-block;
+  line-height: 1.2;
+  color: var(--brand-name-color);
+}
+.logo { 
+  width: 55px; 
+  height: 55px; 
+  border-radius: 50%; 
+  font-size: .65rem; }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+}
+nav a {
+  text-decoration: none;
+  color: var(--ink);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+nav a.on, nav a:hover { border-color: var(--gold); }
+nav a.btn { color: var(--white); border: 0; }
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 1.7rem;
+  color: var(--olive-dark);
+  cursor: pointer;
+}
+
+/* =========================================================
+   TOMBOL
+========================================================= */
+.btn {
+  display: inline-block;
+  background: var(--olive);
+  color: black;
+  border: 0;
+  padding: var(--button-padding-y) var(--button-padding-x);
+  border-radius: var(--button-radius);
+  font: 500 1rem Jost, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--olive-dark); }
+.btn.sm { padding: 7px 16px; font-size: .9rem; }
+.btn:disabled { background: var(--disabled); cursor: not-allowed; }
+.btn.ghost { background: none; color: var(--olive); border: 1px solid var(--olive); }
+
+/* =========================================================
+   FORMULIR & KOTAK
+========================================================= */
+label { display: block; margin-bottom: 14px; font-weight: 500; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--button-radius);
+  font: inherit;
+  background: #fffdf8;
+}
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.box {
+  background: var(--cream);
+  padding: 26px;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--card-border);
+}
+.row { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 12px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: 0;
+  border-bottom: 3px solid #ddd;
+  background: none;
+  font: 500 1rem Jost, sans-serif;
+  cursor: pointer;
+}
+.tabs button.on { border-color: var(--gold); color: var(--olive-dark); }
+.ok { color: var(--success); font-weight: 500; }
+.bad { color: var(--danger); font-weight: 500; }
+.note { color: var(--note-color); }
+
+/* =========================================================
+   BERANDA / HERO
+========================================================= */
+.hero {
+  min-height: var(--hero-height);
+  display: flex;
+  align-items: center;
+  background: var(--cream);
+  border: 0;
+  border-radius: 0;
+}
+
+.hero p { font-size: var(--hero-text-size); max-width: 520px; color: black;}
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+
+/* FOTO BANNER UTAMA */
+.hero.ph {
+    background:
+        linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)),
+        url('../img/') center/cover no-repeat;
+
+    border: none;
+    color: black;
+}
+
+/* FOTO PROFIL */
+.profile-photo {
+    width: 90px;
+    height: 90px;
+    max-width: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+/* FOTO LOKASI HOTEL */
+.contact-photo {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: var(--card-radius);
+    margin-top: 15px;
+}
+/* =========================================================
+   KARTU & DAFTAR KAMAR
+========================================================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  padding: 16px;
+}
+.room { margin: 36px 0; padding-bottom: 36px; border-bottom: 1px solid var(--card-border); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; }
+.chips li {
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 3px 14px;
+  font-size: .9rem;
+}
+.price { font: 700 1.6rem 'Cormorant Garamond', serif; color: var(--gold); }
+.price small { font: 400 .9rem Jost, sans-serif; color: var(--muted); }
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: repeating-linear-gradient(45deg, #f1ead5, #f1ead5 10px, #ebe3c6 10px, #ebe3c6 20px);
+  border: 2px dashed var(--gold);
+  color: #8a7a45;
+  font-size: .9rem;
+  border-radius: var(--card-radius);
+}
+.img { min-height: var(--image-min-height); margin-bottom: 12px; }
+.photo {
+    display: block;
+    width: 100%;
+    height: var(--image-min-height);
+    object-fit: cover;
+    border-radius: var(--card-radius);
+    margin-bottom: 12px;
+}
+.avatar { width: var(--avatar-size); height: var(--avatar-size); border-radius: 50%; margin: 0 auto 12px; }
+
+/* =========================================================
+   GAMBAR HALAMAN TENTANG
+========================================================= */
+.split img:not(.profile-photo) {
+  width: 100%;
+  max-width: var(--about-image-width);
+  height: var(--about-image-height);
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer {
+  background: var(--olive-dark);
+  color: var(--cream);
+  text-align: center;
+  padding: 22px 0;
+  border-top: 3px solid var(--gold);
+}
+
+/* =========================================================
+   TAMPILAN HP / TABLET
+   Ubah breakpoint ini jika ingin mengatur kapan menu mobile muncul.
+========================================================= */
+@media (max-width: 800px) {
+  .burger { display: block; }
+  nav {
+    position: absolute;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--white);
+    border-bottom: 2px solid var(--gold);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s;
+  }
+  nav.open { max-height: 420px; }
+  nav a { padding: 14px 20px; border: 0; }
+  nav a.btn { margin: 10px 20px; text-align: center; }
+  .split, .two { grid-template-columns: 1fr; }
+  .brand { font-size: 1.15rem; }
+  .brand-logo { width: var(--logo-size); height: var(--logo-size); }
+  :root { --logo-gap: 8px; }
+}
+
+/* Menghormati pengaturan pengguna yang mengurangi animasi. */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reservasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css"></head><body data-page="reservasi">
+<main>
+
+  <section class="wrap sec"><div class="box narrow"><h1>Reservasi</h1>
+
+    <p id="resv-msg" hidden></p>
+
+    <form id="resv">
+      <label>Tipe kamar<select name="room" id="room"></select></label>
+      <div class="two"><label>Check-in<input type="date" name="in" id="in" required></label>
+      <label>Check-out<input type="date" name="out" id="out" required></label></div>
+      <label>Jumlah tamu<select name="guests" id="guests"></select></label>
+      <p id="status" class="note" aria-live="polite">Pilih tanggal untuk cek ketersediaan.</p>
+      <p id="total" class="price"></p>
+      <button class="btn" id="submit">Reservasi</button>
+    </form>
+  </div>
+  </section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script></body></html>

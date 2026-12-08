@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk / Daftar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css"></head><body data-page="login">
+<main>
+
+<section class="wrap sec"><div class="box narrow">
+  <div class="tabs"><button type="button" data-tab="login" class="on">Masuk</button>
+  <button type="button" data-tab="register">Daftar</button></div>
+  <p class="bad" id="login-err" hidden></p>
+  <p class="note" id="next-note" hidden>Silakan masuk dulu untuk melakukan reservasi.</p>
+  <form id="f-login">
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" required></label><button class="btn">Masuk</button></form>
+  <form id="f-register" hidden>
+    <label>Nama lengkap<input name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" minlength="6" required></label>
+    <label>Ulangi password<input type="password" name="password2" required></label><button class="btn">Daftar</button></form>
+</div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script></body></html>
