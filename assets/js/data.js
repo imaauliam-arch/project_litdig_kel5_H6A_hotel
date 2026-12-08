@@ -6,10 +6,10 @@
 ========================================================= */
 
 /* ---------- IDENTITAS HOTEL ---------- */
-const HOTEL         = 'Nama Hotel';
-const LOGO          = 'assets/img/';              // foto logo di navbar
+const HOTEL         = 'GRAND AURELIA HOTEL';
+const LOGO          = 'assets/img/logo.png';              // foto logo di navbar
 const PROFILE_PHOTO = 'assets/img/profile.jpg';   // foto di halaman profil
-const CONTACT_PHOTO = 'assets/img/';              // foto lokasi di halaman kontak
+const CONTACT_PHOTO = 'assets/img/kontak.jpeg';   // foto lokasi di halaman kontak
 const FOOTER_TEXT   = 'Dibuat untuk tugas mata kuliah Literasi Digital - kelompok 5';
 
 /* ---------- MENU NAVIGASI ---------- */
@@ -97,7 +97,7 @@ const FEATURES = [
 /* ---------- TIM (halaman Tentang) ---------- */
 const TEAM = [
   { name: 'Ima Aulia M.', position: 'Front End Developer', photo: 'assets/img/tim1.jpeg' },
-  { name: 'Nama Kedua',   position: 'UI Designer',         photo: 'assets/img/tim2.jpeg' },
+  { name: 'Intan Nur Aini',   position: 'UI Designer',         photo: 'assets/img/tim2.jpeg' },
   { name: 'Nama Ketiga',  position: 'Content Researcher',  photo: 'assets/img/tim3.jpeg' },
   { name: 'Nama Keempat', position: 'Copy Writter',        photo: 'assets/img/tim4.jpeg' }
 ];

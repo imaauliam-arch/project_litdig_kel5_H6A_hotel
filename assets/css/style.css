@@ -27,7 +27,7 @@
   --page-padding: 20px;       /* jarak tepi halaman */
   --section-space: 56px;      /* jarak atas-bawah section */
   --navbar-height: 68px;
-  --logo-size: 70px;
+  --logo-size: 90px;
   --logo-gap: 20px;
   --brand-font-size: 1.35rem;
   --nav-gap: 22px;
@@ -236,7 +236,7 @@ input, select, textarea {
 .hero.ph {
     background:
         linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)),
-        url('../img/') center/cover no-repeat;
+        url('../img/header.png') center/cover no-repeat;
 
     border: none;
     color: black;
@@ -256,8 +256,8 @@ input, select, textarea {
 /* FOTO LOKASI HOTEL */
 .contact-photo {
     display: block;
-    width: 100%;
-    height: 300px;
+    width: 600px;
+    height: 200px;
     object-fit: cover;
     border-radius: var(--card-radius);
     margin-top: 15px;
