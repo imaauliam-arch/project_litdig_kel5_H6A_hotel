@@ -32,15 +32,15 @@ const CONTACT = {
 const PROMO = [
   { title: 'Family Holiday Package', 
     desc: 'Liburan seru bareng keluarga dengan kamar yang luas dan fasilitas yang lengkap. Diskon 20%. Dari Rp 950.000 jadi Rp 760.000 / malam. Berlaku untuk 2 dewasa dan 1 anak, termasuk makan pagi 2 orang.', 
-    photo: 'assets/img/1.jpeg' },
+    photo: 'assets/img/promo1.png' },
 
   { title: 'Kids Stay Free', 
     desc: 'Liburan bersama anak semakin menyenangkan dengan penawaran spesial dari Grand Aulia Hotel. Diskon 1 anak gratis. Harga Rp 750.000 / malam. Berlaku untuk 2 dewasa dan 1 anak maks. 6 tahun, 1 kamar. ', 
-    photo: 'assets/img/2.jpeg' },
+    photo: 'assets/img/promo2.png' },
 
   { title: 'Family Weekend', 
     desc: 'Quality time akhir pekan bareng keluarga dengan pelayanan terbaik. Duskon 15%. Dari Rp 1.2000.000 jadi Rp 1.050.000 / 2 malam. Berlaku Jumat-Minggu, booking minimal 3 hari sebelumya.', 
-    photo: 'assets/img/3.jpeg' }
+    photo: 'assets/img/promo3.png' }
 ];
 
 /* ---------- TIPE KAMAR ---------- */
