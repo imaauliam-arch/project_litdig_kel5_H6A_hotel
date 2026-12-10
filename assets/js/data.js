@@ -47,8 +47,8 @@ const PROMO = [
 const ROOMS = {
   'standard': {
     name: 'Standard Room',
-    photo: 'assets/img/kamar-standard.jpg',
-    homePhoto: 'assets/img/standard.jpeg',
+    photo: 'assets/img/kamarstandar.jpeg',
+    homePhoto: 'assets/img/kamarstandar.jpeg',
     capacity: 2,
     price: 350000,
     units: 3,
@@ -58,8 +58,8 @@ const ROOMS = {
 
   'deluxe': {
     name: 'Deluxe Room',
-    photo: 'assets/img/kamar-deluxe.jpg',
-    homePhoto: 'assets/img/deluxe.jpeg',
+    photo: 'assets/img/kamardeluxe.jpeg',
+    homePhoto: 'assets/img/kamardeluxe.jpeg',
     capacity: 3,
     price: 650000,
     units: 2,
@@ -69,8 +69,8 @@ const ROOMS = {
 
   'family': {
     name: 'Family Suite',
-    photo: 'assets/img/kamar-family.jpg',
-    homePhoto: 'assets/img/family.jpeg',
+    photo: 'assets/img/kamarfamilly.jpeg',
+    homePhoto: 'assets/img/kamarfamilly.jpeg',
     capacity: 5,
     price: 1400000,
     units: 2,
@@ -80,8 +80,8 @@ const ROOMS = {
 
   'Big family': {
     name: 'Big Family Suite',
-    photo: 'assets/img/kamar-Bigfamily.jpg',
-    homePhoto: 'assets/img/Big family.jpeg',
+    photo: 'assets/img/kamarbig.jpg',
+    homePhoto: 'assets/img/kamarbig.jpg',
     capacity: 10,
     price: 2500000,
     units: 3,
