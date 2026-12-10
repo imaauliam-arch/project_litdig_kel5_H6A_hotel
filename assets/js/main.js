@@ -54,8 +54,15 @@ const sha256 = (() => {
 })();
 
 /* Cek ketersediaan kamar (sama seperti is_available di versi PHP) */
+
 function isAvailable(room, a, b, bookings, units) {
-  const n = bookings.filter(x => x.room === room && a < x.out && b > x.in).length;
+  const n = bookings.filter(x =>
+    x.room === room &&
+    x.status !== 'cancelled' &&
+    a < x.out &&
+    b > x.in
+  ).length;
+
   return n < units;
 }
 
@@ -64,7 +71,7 @@ function renderLayout() {
   const cur = location.pathname.split('/').pop() || 'index.html';
   const links = NAV.map(n => `<a href="${esc(n.file)}" class="${cur === n.file ? 'on' : ''}">${esc(n.label)}</a>`).join('');
   const auth = user()
-    ? `<a href="profile.html" class="${cur === 'profile.html' ? 'on' : ''}"> Profil</a><a href="#" data-logout class="btn sm">Keluar</a>`
+    ? `<a href="profile.html" class="${cur === 'profile.html' ? 'on' : ''}"> Profil</a><a href="bantuan.html">Bantuan</a><a href="#" data-logout class="btn sm">Keluar</a>`
     : `<a href="login.html" class="btn sm">Masuk / Daftar</a>`;
   const header = `<header class="nav"><div class="wrap nav-in">
     <a class="brand" href="index.html">
@@ -181,27 +188,241 @@ function initLogin(next) {
 }
 
 /* ---------- Profil ---------- */
+
+/* ---------- Profil ---------- */
 function initProfile() {
   const u = user();
+
+  if (!u) return;
+
   $('#profile-photo').src = PROFILE_PHOTO;
-  $('#p-name').textContent = u.name; $('#p-email').textContent = u.email;
+
+  const nameEl = $('#p-name');
+  const emailEl = $('#p-email');
   const box = $('#booking-list');
-  function render() {
-    const mine = loadBookings().filter(b => b.email === u.email);
-    box.innerHTML = (mine.length ? '' : '<p>Belum ada reservasi. <a href="rooms.html">Lihat kamar</a></p>') +
-      mine.map(b => `<div class="box row">
-        <div><b>${esc(ROOMS[b.room]?.name ?? b.room)}</b><br>${esc(b.in)} s/d ${esc(b.out)} · ${+b.guests} tamu · ${rupiah(b.total)}</div>
-        <form><button type="button" class="btn sm ghost" data-cancel="${esc(b.id)}">Batalkan</button></form>
-      </div>`).join('');
+
+  const editBtn = $('#edit-profile');
+  const view = $('#profile-view');
+  const editForm = $('#profile-edit-form');
+  const input = $('#new-username');
+  const error = $('#profile-error');
+
+  const activeCount = $('#active-count');
+  const cancelledCount = $('#cancelled-count');
+
+  let currentTab = 'active';
+
+  // Tampilkan informasi akun
+  function renderProfile() {
+    nameEl.textContent = u.name;
+    emailEl.textContent = u.email;
   }
+
+  // Edit username
+  editBtn.addEventListener('click', () => {
+    input.value = u.name;
+    error.hidden = true;
+
+    view.hidden = true;
+    editForm.hidden = false;
+
+    input.focus();
+  });
+
+  // Batal edit
+  $('#cancel-edit').addEventListener('click', () => {
+    editForm.hidden = true;
+    view.hidden = false;
+    error.hidden = true;
+  });
+
+  // Simpan username
+  editForm.addEventListener('submit', ev => {
+    ev.preventDefault();
+
+    const newName = input.value.trim();
+
+    if (!newName) {
+      error.textContent = 'Username tidak boleh kosong.';
+      error.hidden = false;
+      return;
+    }
+
+    // Perbarui data akun
+    const users = loadUsers();
+
+    if (users[u.email]) {
+      users[u.email].name = newName;
+      save(KEY_USERS, users);
+    }
+
+    // Perbarui sesi login
+    u.name = newName;
+    save(KEY_SESSION, u);
+
+    renderProfile();
+
+    editForm.hidden = true;
+    view.hidden = false;
+    error.hidden = true;
+  });
+
+  // Render daftar reservasi
+  function render() {
+    const mine = loadBookings().filter(
+      b => b.email === u.email
+    );
+
+    const active = mine.filter(
+      b => b.status !== 'cancelled'
+    );
+
+    const cancelled = mine.filter(
+      b => b.status === 'cancelled'
+    );
+
+    activeCount.textContent = active.length;
+    cancelledCount.textContent = cancelled.length;
+
+    const selected = currentTab === 'active'
+      ? active
+      : cancelled;
+
+    if (!selected.length) {
+      box.innerHTML = currentTab === 'active'
+        ? `<div class="booking-empty">
+             <div class="empty-icon">⌂</div>
+             <h3>Belum Ada Reservasi</h3>
+             <p>Anda belum memiliki reservasi aktif.</p>
+             <a href="rooms.html" class="btn sm">
+               Lihat Kamar
+             </a>
+           </div>`
+        : `<div class="booking-empty">
+             <div class="empty-icon">✓</div>
+             <h3>Belum Ada Pembatalan</h3>
+             <p>Riwayat pembatalan Anda akan muncul di sini.</p>
+           </div>`;
+
+      return;
+    }
+
+    box.innerHTML = selected.map(b => `
+      <article class="booking-card">
+
+        <div class="booking-card-header">
+          <div>
+            <span class="booking-label">
+              ${currentTab === 'active'
+                ? 'RESERVASI AKTIF'
+                : 'RIWAYAT PEMBATALAN'}
+            </span>
+
+            <h3>${esc(ROOMS[b.room]?.name ?? b.room)}</h3>
+          </div>
+
+          <span class="booking-status ${
+            currentTab === 'active'
+              ? 'status-active'
+              : 'status-cancelled'
+          }">
+            ${currentTab === 'active'
+              ? 'Aktif'
+              : 'Dibatalkan'}
+          </span>
+        </div>
+
+        <div class="booking-details">
+
+          <div class="booking-detail">
+            <span>Check-in</span>
+            <b>${esc(b.in)}</b>
+          </div>
+
+          <div class="booking-detail">
+            <span>Check-out</span>
+            <b>${esc(b.out)}</b>
+          </div>
+
+          <div class="booking-detail">
+            <span>Jumlah Tamu</span>
+            <b>${+b.guests} Orang</b>
+          </div>
+
+        </div>
+
+        <div class="booking-card-footer">
+
+          <div>
+            <span>Total Pembayaran</span>
+            <strong>${rupiah(b.total)}</strong>
+          </div>
+
+          ${currentTab === 'active'
+            ? `<button type="button"
+                 class="btn sm cancel-booking-btn"
+                 data-cancel="${esc(b.id)}">
+                 Batalkan Reservasi
+               </button>`
+            : `<span class="cancelled-note">
+                 Reservasi telah dibatalkan
+               </span>`
+          }
+
+        </div>
+
+      </article>
+    `).join('');
+  }
+
+  // Ganti tab reservasi
+  document.querySelectorAll('[data-booking-tab]')
+    .forEach(tab => {
+      tab.addEventListener('click', () => {
+
+        currentTab = tab.dataset.bookingTab;
+
+        document.querySelectorAll('[data-booking-tab]')
+          .forEach(t => t.classList.toggle(
+            'active', t === tab
+          ));
+
+        render();
+      });
+    });
+
+  // Batalkan reservasi tanpa menghapus riwayat
   box.addEventListener('click', ev => {
-    const id = ev.target.dataset?.cancel; if (!id) return;
-    if (!confirm('Batalkan reservasi ini?')) return;
-    saveBookings(loadBookings().filter(b => !(b.id === id && b.email === u.email)));
+    const button = ev.target.closest('[data-cancel]');
+
+    if (!button) return;
+
+    const id = button.dataset.cancel;
+
+    if (!confirm('Apakah Anda yakin ingin membatalkan reservasi ini?')) {
+      return;
+    }
+
+    const bookings = loadBookings();
+
+    const booking = bookings.find(
+      b => b.id === id && b.email === u.email
+        && b.status !== 'cancelled'
+    );
+
+    if (!booking) return;
+
+    booking.status = 'cancelled';
+
+    saveBookings(bookings);
+
     render();
   });
+
+  renderProfile();
   render();
 }
+
 
 /* ---------- Reservasi ---------- */
 function initReservasi() {
@@ -219,7 +440,12 @@ function initReservasi() {
     if (a) go.min = a;
     if (!a || !b) { st.textContent = 'Pilih tanggal untuk cek ketersediaan.'; return; }
     if (b <= a) { st.textContent = 'Check-out harus setelah check-in.'; st.className = 'bad'; btn.disabled = true; return; }
-    const used = loadBookings().filter(x => x.room === room.value && a < x.out && b > x.in).length;
+    const used = loadBookings().filter(x =>
+      x.room === room.value &&
+      x.status !== 'cancelled' &&
+      a < x.out &&
+      b > x.in
+    ).length;
     if (used >= r.units) { st.textContent = '⛔ Tidak tersedia pada tanggal tersebut. Coba tanggal lain atau tipe kamar lain.'; st.className = 'bad'; btn.disabled = true; return; }
     const n = Math.round((new Date(b) - new Date(a)) / 864e5);
     st.textContent = '✔ Tersedia (sisa ' + (r.units - used) + ' kamar)'; st.className = 'ok';

@@ -1,39 +1,137 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Profil</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"></head><body data-page="profile">
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Profil Saya</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body data-page="profile">
+
 <main>
+  <section class="wrap sec profile-section">
 
-<section class="wrap sec">
-  <div class="split">
-
-    <!-- PROFIL PENGGUNA -->
-    <div class="box center">
-
-      <img
-        id="profile-photo"
-        alt="Foto profil"
-        class="profile-photo"
-      >
-
-      <h2 id="p-name"></h2>
-      <p id="p-email"></p>
-
-      <a class="btn sm" href="#" data-logout>Keluar</a>
-
+    <div class="profile-heading">
+      <span class="profile-eyebrow">MY ACCOUNT</span>
+      <h1>Profil Saya</h1>
+      <p>Kelola akun dan pantau riwayat reservasi Anda.</p>
     </div>
 
-    <!-- RESERVASI SAYA -->
-    <div>
-      <h2>Reservasi Saya</h2>
+    <div class="profile-layout">
 
-      <div id="booking-list"></div>
+      <!-- INFORMASI PROFIL -->
+      <aside class="profile-card">
+
+        <div class="profile-card-top">
+          <span class="profile-label">INFORMASI AKUN</span>
+        </div>
+
+        <div class="profile-card-content">
+
+          <div class="profile-avatar">
+            <img id="profile-photo"
+                 alt="Foto profil"
+                 class="profile-photo">
+          </div>
+
+          <h2 id="p-name"></h2>
+          <p id="p-email" class="profile-email"></p>
+
+          <div class="profile-divider"></div>
+
+          <!-- TAMPILAN PROFIL -->
+          <div id="profile-view">
+            <p class="profile-description">
+              Selamat datang di akun Grand Aurelia Hotel.
+              Nikmati pengalaman menginap bersama kami.
+            </p>
+
+            <button type="button"
+                    class="btn profile-edit-btn"
+                    id="edit-profile">
+              Edit Username
+            </button>
+          </div>
+
+          <!-- FORM EDIT USERNAME -->
+          <form id="profile-edit-form" hidden>
+
+            <label class="profile-input-label">
+              Username Baru
+              <input type="text"
+                     id="new-username"
+                     maxlength="40"
+                     required
+                     placeholder="Masukkan username baru">
+            </label>
+
+            <p id="profile-error" class="bad" hidden></p>
+
+            <div class="profile-edit-actions">
+              <button type="submit" class="btn">
+                Simpan
+              </button>
+
+              <button type="button"
+                      class="btn ghost"
+                      id="cancel-edit">
+                Batal
+              </button>
+            </div>
+
+          </form>
+
+          <a href="#" class="btn profile-logout" data-logout>
+            Keluar dari Akun
+          </a>
+
+        </div>
+      </aside>
+
+      <!-- RIWAYAT RESERVASI -->
+      <section class="reservation-section">
+
+        <div class="reservation-heading">
+          <span class="profile-eyebrow">YOUR STAY</span>
+          <h2>Riwayat Reservasi</h2>
+          <p>Kelola dan lihat seluruh aktivitas pemesanan Anda.</p>
+        </div>
+
+        <!-- TAB -->
+        <div class="reservation-tabs">
+          <button type="button"
+                  class="reservation-tab active"
+                  data-booking-tab="active">
+            Reservasi Saya
+            <span id="active-count">0</span>
+          </button>
+
+          <button type="button"
+                  class="reservation-tab"
+                  data-booking-tab="cancelled">
+            Dibatalkan
+            <span id="cancelled-count">0</span>
+          </button>
+        </div>
+
+        <!-- DAFTAR RESERVASI -->
+        <div id="booking-list" class="booking-list"></div>
+
+      </section>
 
     </div>
-  </div>
-</section>
+  </section>
 </main>
+
 <script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script></body></html>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
