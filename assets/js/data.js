@@ -30,9 +30,9 @@ const CONTACT = {
 
 /* ---------- PROMO (halaman Beranda) ---------- */
 const PROMO = [
-  { title: 'Judul Promo 1', desc: 'Deskripsi promo contoh. Diskon / paket / syarat berlaku.', photo: 'assets/img/1.jpeg' },
-  { title: 'Judul Promo 2', desc: 'Deskripsi promo contoh. Diskon / paket / syarat berlaku.', photo: 'assets/img/2.jpeg' },
-  { title: 'Judul Promo 3', desc: 'Deskripsi promo contoh. Diskon / paket / syarat berlaku.', photo: 'assets/img/3.jpeg' }
+  { title: 'Family Holiday Package', desc: 'Liburan seru bareng keluarga dengan kamar yang luas dan fasilitas yang lengkap. Diskon 20%. Dari Rp 950.000 jadi Rp 760.000 / malam. Berlaku untuk 2 dewasa dan 1 anak, termasuk makan pagi 2 orang.', photo: 'assets/img/1.jpeg' },
+  { title: 'Kids Stay Free', desc: 'Liburan bersama anak semakin menyenangkan dengan penawaran spesial dari Grand Aulia Hotel. Diskon 1 anak gratis. Harga Rp 750.000 / malam. Berlaku untuk 2 dewasa dan 1 anak maks. 6 tahun, 1 kamar. ', photo: 'assets/img/2.jpeg' },
+  { title: 'Family Weekend', desc: 'Quality time akhir pekan bareng keluarga dengan pelayanan terbaik. Duskon 15%. Dari Rp 1.2000.000 jadi Rp 1.050.000 / 2 malam. Berlaku Jumat-Minggu, booking minimal 3 hari sebelumya.', photo: 'assets/img/3.jpeg' }
 ];
 
 /* ---------- TIPE KAMAR ----------
@@ -98,8 +98,8 @@ const FEATURES = [
 const TEAM = [
   { name: 'Ima Aulia M.', position: 'Front End Developer', photo: 'assets/img/tim1.jpeg' },
   { name: 'Intan Nur Aini',   position: 'UI Designer',         photo: 'assets/img/tim2.jpeg' },
-  { name: 'Nama Ketiga',  position: 'Content Researcher',  photo: 'assets/img/tim3.jpeg' },
-  { name: 'Nama Keempat', position: 'Copy Writter',        photo: 'assets/img/tim4.jpeg' }
+  { name: 'Aisyah Imamatus S.',  position: 'Content Researcher',  photo: 'assets/img/tim3.jpeg' },
+  { name: 'M. Nabil Tsabitul Azmi', position: 'Copy Writter',        photo: 'assets/img/tim4.jpeg' }
 ];
 
 /* ---------- DATA AWAL RESERVASI (opsional) ----------
