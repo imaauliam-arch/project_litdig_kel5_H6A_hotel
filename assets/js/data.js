@@ -23,9 +23,9 @@ const NAV = [
 
 /* ---------- KONTAK ---------- */
 const CONTACT = {
-  address: '(isi alamat hotel)',
-  phone:   '(isi nomor)',
-  email:   '(isi email)'
+  address: 'Jl. Raya Darmo No. 88, Surabaya, Jawa Timur.',
+  phone:   '(031) 567-8900',
+  email:   'info@grandaureliahotel'
 };
 
 /* ---------- PROMO (halaman Beranda) ---------- */
@@ -47,9 +47,9 @@ const ROOMS = {
     photo: 'assets/img/kamar-standard.jpg',
     homePhoto: 'assets/img/standard.jpeg',
     capacity: 2,
-    price: 0,
+    price: 350000,
     units: 3,
-    desc: 'Deskripsi contoh: kamar nyaman untuk 1–2 tamu.',
+    desc: 'Standard Room merupakan tipe kamar yang nyaman dan elegan dengan desain modern minimalis. Kamar ini dilengkapi dengan tempat tidur yang nyaman, AC, TV LED, Wi-Fi gratis, kamar mandi pribadi, perlengkapan mandi, meja kerja, serta lemari pakaian. Cocok untuk tamu yang menginginkan kenyamanan selama menginap dengan harga terjangkau.',
     facilities: ['AC', 'WiFi', 'TV', 'Kamar mandi dalam']
   },
 
@@ -58,9 +58,9 @@ const ROOMS = {
     photo: 'assets/img/kamar-deluxe.jpg',
     homePhoto: 'assets/img/deluxe.jpeg',
     capacity: 3,
-    price: 0,
+    price: 650000,
     units: 2,
-    desc: 'Deskripsi contoh: kamar lebih luas dengan balkon.',
+    desc: 'Deluxe Room merupakan kamar dengan desain modern dan elegan yang menawarkan ruangan lebih luas serta kenyamanan maksimal. Dilengkapi dengan tempat tidur King Size dan satu tempat tidur tambahan (Extra Bed), AC, Smart TV, Wi-Fi gratis, kamar mandi pribadi, sofa santai, minibar, dan perlengkapan mandi premium. Cocok untuk keluarga kecil maupun rombongan yang terdiri dari tiga orang.',
     facilities: ['AC', 'WiFi', 'Smart TV', 'Balkon', 'Sarapan']
   },
 
@@ -69,9 +69,9 @@ const ROOMS = {
     photo: 'assets/img/kamar-family.jpg',
     homePhoto: 'assets/img/family.jpeg',
     capacity: 5,
-    price: 0,
+    price: 1400000,
     units: 2,
-    desc: 'Deskripsi contoh: suite keluarga dengan 2 tempat tidur.',
+    desc: 'Family Suite merupakan tipe kamar yang dirancang khusus untuk keluarga dengan ruangan luas dan fasilitas lengkap. Kamar ini memiliki desain modern dan nyaman, dilengkapi dengan dua tempat tidur besar, ruang keluarga, sofa santai, AC, Smart TV, Wi-Fi gratis, kamar mandi pribadi, minibar, lemari pakaian, serta perlengkapan mandi. Cocok untuk keluarga maupun rombongan yang ingin menikmati waktu bersama dengan nyaman.',
     facilities: ['AC', 'WiFi', 'Smart TV', 'Ruang tamu', 'Sarapan']
   },
 
@@ -80,18 +80,18 @@ const ROOMS = {
     photo: 'assets/img/kamar-Bigfamily.jpg',
     homePhoto: 'assets/img/Big family.jpeg',
     capacity: 10,
-    price: 0,
+    price: 2500000,
     units: 3,
-    desc: 'Deskripsi contoh: suite keluarga dengan 2 tempat tidur.',
+    desc: 'Big Family Suite merupakan tipe kamar eksklusif dengan ruangan sangat luas yang dirancang khusus untuk keluarga besar atau rombongan hingga 10 orang. Kamar ini memiliki desain modern, elegan, dan nyaman, dilengkapi dengan beberapa tempat tidur, ruang keluarga yang luas, sofa santai, AC, Smart TV, Wi-Fi gratis, kamar mandi pribadi, minibar, lemari pakaian, serta perlengkapan mandi lengkap. Sangat cocok untuk liburan bersama keluarga besar agar tetap nyaman dan menyenangkan.',
     facilities: ['AC', 'WiFi', 'Smart TV', 'Ruang tamu', 'Sarapan']
   }
 };
 
 /* ---------- KEUNGGULAN (halaman Tentang) ---------- */
 const FEATURES = [
-  { name: 'Lokasi Strategis',   description: 'Hotel berada di lokasi yang mudah dijangkau.',        photo: 'assets/img/unggulan1.jpg' },
-  { name: 'Pelayanan Terbaik',  description: 'Kami memberikan pelayanan ramah dan profesional.',    photo: 'assets/img/unggulan2.jpg' },
-  { name: 'Fasilitas Lengkap',  description: 'Nikmati berbagai fasilitas untuk kenyamanan Anda.',   photo: 'assets/img/unggulan3.jpg' }
+  { name: 'Lokasi Strategis',   description: 'Grand Aurelia Hotel memiliki lokasi yang strategis dan mudah dijangkau, dekat dengan pusat perbelanjaan, tempat wisata, pusat kuliner, serta berbagai fasilitas umum. Lokasi ini memudahkan para tamu untuk melakukan berbagai aktivitas tanpa harus menempuh perjalanan jauh.',        photo: 'assets/img/unggulan1.jpg' },
+  { name: 'Pelayanan Terbaik',  description: 'Grand Aurelia Hotel selalu mengutamakan kepuasan dan kenyamanan setiap tamu melalui pelayanan yang ramah, profesional, dan berkualitas. Staf kami siap membantu memenuhi kebutuhan tamu selama menginap, mulai dari proses check-in hingga check-out, sehingga setiap pengalaman menginap terasa menyenangkan dan berkesan.',    photo: 'assets/img/unggulan2.jpg' },
+  { name: 'Fasilitas Lengkap',  description: 'Grand Aurelia Hotel menyediakan berbagai fasilitas lengkap dan modern untuk menunjang kenyamanan serta kebutuhan para tamu selama menginap. Setiap fasilitas dirancang agar tamu dapat menikmati pengalaman menginap yang praktis, nyaman, dan menyenangkan, baik untuk liburan keluarga maupun perjalanan bisnis.',   photo: 'assets/img/unggulan3.jpg' }
 ];
 
 /* ---------- TIM (halaman Tentang) ---------- */
