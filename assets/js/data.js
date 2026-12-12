@@ -40,7 +40,11 @@ const PROMO = [
 
   { title: 'Family Weekend', 
     desc: 'Quality time akhir pekan bareng keluarga dengan pelayanan terbaik. Duskon 15%. Dari Rp 1.2000.000 jadi Rp 1.050.000 / 2 malam. Berlaku Jumat-Minggu, booking minimal 3 hari sebelumya.', 
-    photo: 'assets/img/promo3.png' }
+    photo: 'assets/img/promo3.png' },
+  
+  {title:'abcd',
+   desc:'abcs',
+   photo: 'assets/img/promo4.png' },
 ];
 
 /* ---------- TIPE KAMAR ---------- */
