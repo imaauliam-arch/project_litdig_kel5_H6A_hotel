@@ -337,7 +337,7 @@ footer {
    TAMPILAN HP / TABLET
    Ubah breakpoint ini jika ingin mengatur kapan menu mobile muncul.
 ========================================================= */
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .burger { display: block; }
   nav {
     position: absolute;
@@ -1177,3 +1177,64 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   PERBAIKAN RESPONSIF & FOTO
+========================================================= */
+img { max-width: 100%; }
+.split > *, .grid > * { min-width: 0; }
+.brand-logo { width: auto; height: 60px; }
+
+/* Foto tidak penyek / tidak terpotong aneh */
+.avatar { display: block; object-fit: cover; object-position: center top; }
+#promo-grid .photo { height: auto; aspect-ratio: 1; }
+#room-grid .photo, #feature-grid .photo { height: auto; aspect-ratio: 4 / 3; }
+#feature-grid .photo[src*="lokasi"] { object-fit: contain; }
+.split img.about-photo { height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--card-radius); }
+.split img.photo { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.contact-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+
+/* Kartu 4 kolom jadi 2 kolom di tablet */
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* HP: kartu digeser ke kanan/kiri */
+@media (max-width: 650px) {
+  :root { --section-space: 36px; }
+  .brand { font-size: 1.05rem; }
+  .brand-logo { height: 48px; }
+  .hero.ph { min-height: 0; aspect-ratio: 2000 / 1067; }
+
+  .grid, #feature-grid, .room-track, .cream > .split, .help-steps, .help-rules, .booking-list {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding-bottom: 12px;
+  }
+  .grid > *, #feature-grid > *, .room-track > *, .cream > .split > *, .help-steps > *, .help-rules > *, .booking-list > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .booking-list > :only-child { flex-basis: 100%; }
+  .booking-list .booking-card { align-self: flex-start; }
+
+  .room-track .room {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+  }
+}
+
+.split img.photo { margin: 0 0 12px; }
+.split img.contact-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: 15px 0 0; }
+.cream > .split { align-items: stretch; }

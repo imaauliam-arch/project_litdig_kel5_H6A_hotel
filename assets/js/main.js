@@ -113,7 +113,7 @@ function initIndex() {
 
 /* ---------- Tipe Kamar ---------- */
 function initRooms() {
-  $('#room-list').insertAdjacentHTML('beforeend', Object.entries(ROOMS).map(([k, r]) => `<article class="room split" id="${esc(k)}">
+  $('#room-list').insertAdjacentHTML('beforeend', '<div class="room-track">' + Object.entries(ROOMS).map(([k, r]) => `<article class="room split" id="${esc(k)}">
     <img src="${esc(r.photo)}" alt="Foto ${esc(r.name)}" class="photo">
     <div>
       <h2>${esc(r.name)}</h2>
@@ -123,7 +123,7 @@ function initRooms() {
       <p class="price">${rupiah(r.price)} <small>/ malam</small></p>
       <a class="btn" href="reservasi.html?room=${encodeURIComponent(k)}">Reservasi</a>
     </div>
-  </article>`).join(''));
+  </article>`).join('') + '</div>');
   // buka kamar sesuai #id setelah kartu dibuat
   if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
 }
