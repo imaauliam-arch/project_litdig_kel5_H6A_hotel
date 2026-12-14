@@ -42,8 +42,8 @@ const PROMO = [
     desc: 'Quality time akhir pekan bareng keluarga dengan pelayanan terbaik. Duskon 15%. Dari Rp 1.2000.000 jadi Rp 1.050.000 / 2 malam. Berlaku Jumat-Minggu, booking minimal 3 hari sebelumya.', 
     photo: 'assets/img/promo3.png' },
   
-  {title:'abcd',
-   desc:'abcs',
+  {title:'Weekday Escape',
+   desc:'Liburan hemat di hari kerja dengan suasana hotel yang lebih tenang dan nyaman. Diskon 25%. Dari Rp 950.000 jadi Rp 712.500 / malam. Berlaku untuk 2 dewasa, termasuk makan pagi 2 orang. Berlaku senin-kamis, booking minimal 2 hari sebelumnya.',
    photo: 'assets/img/promo4.png' },
 ];
 
