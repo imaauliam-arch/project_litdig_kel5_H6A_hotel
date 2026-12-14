@@ -71,7 +71,7 @@ function renderLayout() {
   const cur = location.pathname.split('/').pop() || 'index.html';
   const links = NAV.map(n => `<a href="${esc(n.file)}" class="${cur === n.file ? 'on' : ''}">${esc(n.label)}</a>`).join('');
   const auth = user()
-    ? `<a href="profile.html" class="${cur === 'profile.html' ? 'on' : ''}"> Profil</a><a href="bantuan.html">Bantuan</a><a href="#" data-logout class="btn sm">Keluar</a>`
+    ? `<a href="profile.html" class="${cur === 'profile.html' ? 'on' : ''}"> Profil</a><a href="#" data-logout class="btn sm">Keluar</a>`
     : `<a href="login.html" class="btn sm">Masuk / Daftar</a>`;
   const header = `<header class="nav"><div class="wrap nav-in">
     <a class="brand" href="index.html">

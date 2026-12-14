@@ -18,7 +18,8 @@ const NAV = [
   { file: 'tentang.html',   label: 'Tentang'    },
   { file: 'rooms.html',     label: 'Tipe Kamar' },
   { file: 'reservasi.html', label: 'Reservasi'  },
-  { file: 'contact.html',   label: 'Kontak'     }
+  { file: 'contact.html',   label: 'Kontak'     },
+  { file: 'bantuan.html',   label: 'Panduan'}
 ];
 
 /* ---------- KONTAK ---------- */
@@ -96,9 +97,9 @@ const ROOMS = {
 
 /* ---------- KEUNGGULAN (halaman Tentang) ---------- */
 const FEATURES = [
-  { name: 'Lokasi Strategis',   description: 'Grand Aurelia Hotel memiliki lokasi yang strategis dan mudah dijangkau, dekat dengan pusat perbelanjaan, tempat wisata, pusat kuliner, serta berbagai fasilitas umum. Lokasi ini memudahkan para tamu untuk melakukan berbagai aktivitas tanpa harus menempuh perjalanan jauh.',        photo: 'assets/img/unggulan1.jpg' },
-  { name: 'Pelayanan Terbaik',  description: 'Grand Aurelia Hotel selalu mengutamakan kepuasan dan kenyamanan setiap tamu melalui pelayanan yang ramah, profesional, dan berkualitas. Staf kami siap membantu memenuhi kebutuhan tamu selama menginap, mulai dari proses check-in hingga check-out, sehingga setiap pengalaman menginap terasa menyenangkan dan berkesan.',    photo: 'assets/img/unggulan2.jpg' },
-  { name: 'Fasilitas Lengkap',  description: 'Grand Aurelia Hotel menyediakan berbagai fasilitas lengkap dan modern untuk menunjang kenyamanan serta kebutuhan para tamu selama menginap. Setiap fasilitas dirancang agar tamu dapat menikmati pengalaman menginap yang praktis, nyaman, dan menyenangkan, baik untuk liburan keluarga maupun perjalanan bisnis.',   photo: 'assets/img/unggulan3.jpg' }
+  { name: 'Lokasi Strategis',   description: 'Grand Aurelia Hotel memiliki lokasi yang strategis dan mudah dijangkau, dekat dengan pusat perbelanjaan, tempat wisata, pusat kuliner, serta berbagai fasilitas umum. Lokasi ini memudahkan para tamu untuk melakukan berbagai aktivitas tanpa harus menempuh perjalanan jauh.',        photo: 'assets/img/lokasi.jpg' },
+  { name: 'Pelayanan Terbaik',  description: 'Grand Aurelia Hotel selalu mengutamakan kepuasan dan kenyamanan setiap tamu melalui pelayanan yang ramah, profesional, dan berkualitas. Staf kami siap membantu memenuhi kebutuhan tamu selama menginap, mulai dari proses check-in hingga check-out, sehingga setiap pengalaman menginap terasa menyenangkan dan berkesan.',    photo: 'assets/img/pelayanan.jpg' },
+  { name: 'Fasilitas Lengkap',  description: 'Grand Aurelia Hotel menyediakan berbagai fasilitas lengkap dan modern untuk menunjang kenyamanan serta kebutuhan para tamu selama menginap. Setiap fasilitas dirancang agar tamu dapat menikmati pengalaman menginap yang praktis, nyaman, dan menyenangkan, baik untuk liburan keluarga maupun perjalanan bisnis.',   photo: 'assets/img/fasilitas.jpg' }
 ];
 
 /* ---------- TIM (halaman Tentang) ---------- */
